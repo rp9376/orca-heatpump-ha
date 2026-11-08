@@ -11,6 +11,13 @@ user decides the points below and publishes.
   `rp9376/orca-heatpump-ha`. Pre-release `v1.0.0b1` published the same day on
   `29a5f17`; the release workflow passed and attached `orca_heatpump.zip` (38 files,
   manifest 1.0.0b1). The two Dependabot updates were checked against upstream and merged.
+- **Marketplace install (2026-11-08):** failed on the user's HA 2026.11.0 with a 404
+  for `releases/download/main/orca_heatpump.zip`, because `zip_release` plus a
+  pre-release-only repository made it install `main` from a release asset. Fixed by
+  dropping `zip_release` (ADR 0015, `b9e8713`). Installed through the Marketplace API on
+  the dev container (HA 2026.11.0, repo not mounted): the files match the repo, the
+  integration loads without a restart, and its brand icon is served. Not yet set up
+  against the pump after the reinstall.
 - **Version `1.0.0b1`.** Changelog, README, supported setups, backlog, contributing
   guide, CI and release workflows, issue templates and HACS settings are in place.
 - **Checks on this commit's code:** lint, ruff, mypy strict and zizmor pass, hassfest
