@@ -197,6 +197,10 @@ headings:
    and `radiators` with yours (see their entity IDs), and delete the parts your pump
    doesn't have.
 
+[`docs/dashboard/SETUP.md`](docs/dashboard/SETUP.md) has the full steps, also for an AI
+agent: how to match entity IDs on a Home Assistant in another language, and how to
+create the dashboard through the API.
+
 The pipes stay still between compressor runs, even though the circulation pump usually
 keeps running (its tile shows that). The grey piece at the valve shows where the valve
 points; it rests on hot water when idle, which doesn't mean the water is heating.

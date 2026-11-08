@@ -1,6 +1,7 @@
 """The example dashboards are current and use entities every setup has."""
 
 from collections.abc import Iterator
+import re
 from typing import Any
 
 import pytest
@@ -11,6 +12,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from tools import build_dashboard
 from tools.build_dashboard import DIRECTORY, FILES, build
+
+GUIDE = (DIRECTORY / "SETUP.md").read_text("utf-8")
 
 
 def entity_ids(node: Any) -> Iterator[str]:
@@ -196,3 +199,25 @@ def test_radiator_flow_is_empty_without_a_value(flow: str, *, shown: bool) -> No
         and element["elements"][0].get("entity") == build_dashboard.RADIATOR_FLOW
     )
     assert all(_holds(c, states) for c in group["conditions"]) is shown
+
+
+async def test_setup_guide_matches_the_dashboard(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """The setup guide's table maps every dashboard entity to its unique ID."""
+    mock_config_entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    table = dict(
+        re.findall(
+            r"^\| `([a-z_]+\.[a-z0-9_]+)` \| `([a-z0-9_]+)` \|", GUIDE, re.MULTILINE
+        )
+    )
+    assert set(table) == set(entity_ids(yaml.safe_load(build("en"))))
+    for entity_id, suffix in table.items():
+        entry = entity_registry.async_get(entity_id)
+        assert entry is not None, entity_id
+        assert entry.unique_id == f"{mock_config_entry.entry_id}_{suffix}", entity_id
