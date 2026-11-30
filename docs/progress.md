@@ -22,8 +22,8 @@ user decides the points below and publishes.
   install of core, so it never tested anything. Beta stays weekly. Beta 2026.12.0b3
   adds `temperature_unit` to the climate and water heater registry capabilities, so 6
   snapshots fail there. **To do once 2026.12.0 is on PyPI:** raise `hacs.json` to
-  2026.12.0 and regenerate the snapshots in one commit (ADR 0006); until then the
-  push/PR jobs (2026.11) stay green.
+  2026.12.0 and regenerate the snapshots in one commit (ADR 0006). Until then the beta
+  job fails on every run, push and PR included; minimum and stable pass.
 - **"Moving from orca-energy-ha", end to end in the dev HA, emulator only.** The old
   integration set up, then this one: the warning appears before any login, continuing
   works, and a repair issue opens. Removing the old entry closes the issue. Adding the
