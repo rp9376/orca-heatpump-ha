@@ -17,6 +17,13 @@ user decides the points below and publishes.
   reports the integration valid, 1,115 tests and 739 snapshots pass, coverage is 100 %
   (1,525 statements, 292 branches). The one test warning comes from the `backoff`
   package, not from this code.
+- **Weekly CI (2026-11-30):** the dev channel is gone (user's decision). Its job failed
+  on every scheduled run: mypy can't follow the import hook of an editable setuptools
+  install of core, so it never tested anything. Beta stays weekly. Beta 2026.12.0b3
+  adds `temperature_unit` to the climate and water heater registry capabilities, so 6
+  snapshots fail there. **To do once 2026.12.0 is on PyPI:** raise `hacs.json` to
+  2026.12.0 and regenerate the snapshots in one commit (ADR 0006); until then the
+  push/PR jobs (2026.11) stay green.
 - **"Moving from orca-energy-ha", end to end in the dev HA, emulator only.** The old
   integration set up, then this one: the warning appears before any login, continuing
   works, and a repair issue opens. Removing the old entry closes the issue. Adding the

@@ -1,10 +1,10 @@
 """Print the Home Assistant version a CI channel tests against.
 
-Usage: ci_ha_version.py minimum|stable|beta|dev
+Usage: ci_ha_version.py minimum|stable|beta
 
 Prints ``version=<version>`` for ``$GITHUB_OUTPUT``. Home Assistant core tags
-every release with its exact version, and ``dev`` is its development branch,
-so the value is also the git ref to take pytest-home-assistant from.
+every release with its exact version, so the value is also the git ref to take
+pytest-home-assistant from.
 """
 
 import json
@@ -47,8 +47,6 @@ def resolve(channel: str) -> str:
                 "homeassistant"
             ]
             return minimum
-        case "dev":
-            return "dev"
         case "stable":
             return max(
                 (version for version in pypi_versions() if "b" not in version),
