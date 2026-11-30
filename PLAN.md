@@ -552,8 +552,8 @@ orca-heatpump-ha/
 ├── CLAUDE.md                   agent rules distilled from §2 (pump safety, workspace)
 ├── pyproject.toml              ruff, mypy (strict), pytest, coverage config; dev deps
 ├── .pre-commit-config.yaml     ruff, ruff-format, mypy, codespell, check-json/yaml
-├── .github/workflows/          hassfest, HACS validation, lint+type+test (HA stable &
-│                               beta), weekly scheduled run against HA beta/dev
+├── .github/workflows/          hassfest, HACS validation, lint+type+test (HA minimum &
+│                               stable), weekly scheduled run against HA beta
 ├── custom_components/orca_heatpump/
 │   ├── __init__.py             setup/unload/migrate; runtime_data
 │   ├── manifest.json           config_flow, local_polling, integration_type: device,

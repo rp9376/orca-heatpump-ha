@@ -66,7 +66,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        channel: ${{ fromJSON(github.event_name == 'schedule' && '["beta"]' || '["minimum", "stable", "beta"]') }}
+        # Beta is an early warning, not a gate: a change in Home Assistant beta
+        # can't be met while the snapshots still have to match the minimum.
+        channel: ${{ fromJSON(github.event_name == 'schedule' && '["beta"]' || '["minimum", "stable"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
