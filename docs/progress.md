@@ -20,12 +20,14 @@ user decides the points below and publishes.
 - **CI channels (2026-11-30, user's decision):** pushes and PRs test minimum and
   stable; only the weekly run tests beta, so a beta change warns without blocking. The
   dev channel is gone: its job failed on every scheduled run because mypy can't follow
-  the import hook of an editable setuptools install of core. Beta 2026.12.0b3
-  adds `temperature_unit` to the climate and water heater registry capabilities, so 6
-  snapshots fail there. **To do once 2026.12.0 is on PyPI:** raise `hacs.json` to
-  2026.12.0 and regenerate the snapshots in one commit (ADR 0006). Until then the
-  weekly beta run fails; once 2026.12.0 is the stable release, push and PR runs fail
-  too until that commit lands.
+  the import hook of an editable setuptools install of core.
+- **Minimum Home Assistant 2026.12.0 (2026-12-12):** 2026.12 adds `temperature_unit`
+  to the climate and water heater registry capabilities, so 6 snapshot tests failed on
+  it; the snapshots can't match both 2026.11 and 2026.12. Raised `hacs.json` and
+  regenerated the snapshots (ADR 0006 amendment); no code change. Checked in a
+  throwaway container with the CI recipe: mypy clean, 1,137 tests and 739 snapshots
+  pass, 100 % coverage, on both 2026.12.0 and 2026.12.2. The dev container still runs
+  2026.11 and was not touched.
 - **"Moving from orca-energy-ha", end to end in the dev HA, emulator only.** The old
   integration set up, then this one: the warning appears before any login, continuing
   works, and a repair issue opens. Removing the old entry closes the issue. Adding the

@@ -44,3 +44,9 @@ and should be as future-proof as possible:
 - Raising the minimum is a deliberate change to `hacs.json` (the
   `minimum` CI job catches accidental use of newer APIs) with a CHANGELOG
   note.
+
+## Amendments
+- 2026-12-12: minimum raised to **2026.12.0** (user's decision, 2026-11-30).
+  2026.12 adds `temperature_unit` to the registry capabilities of climate and
+  water heater entities, so the entity snapshots can match 2026.11 or 2026.12,
+  not both. The integration's code needed no change.

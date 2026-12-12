@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Needs Home Assistant 2026.12 or newer. Nothing in the integration changed for it:
+  2026.12 stores the temperature unit with climate and water heater entities, and the
+  integration is tested only against the latest release.
+
 ## 1.0.0b1
 
 First release: a rewrite of [orca-energy-ha](https://github.com/Tomasinjo/orca-energy-ha),

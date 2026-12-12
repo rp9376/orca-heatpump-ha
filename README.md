@@ -67,7 +67,7 @@ how to help add your setup.
 
 ## Requirements
 
-- Home Assistant 2026.11 or newer.
+- Home Assistant 2026.12 or newer.
 - The touch display's IP address on your network, and its web login
   (usually `admin`). Give the display a fixed IP address, for example a DHCP
   reservation in your router: the integration has no discovery and keeps

@@ -5,7 +5,7 @@ bigger than a fix, open an issue first.
 
 ## Development setup
 
-The checks need Python 3.14, Home Assistant 2026.11 and the dev
+The checks need Python 3.14, Home Assistant 2026.12 and the dev
 dependencies; a Home Assistant core dev container works well:
 
 ```sh
