@@ -142,6 +142,8 @@ sensor wired later appears after the next reload.
 - Binary sensors: circulation pump, defrost, electric heater stages, alarm.
 - Selects: operating programme (normal, holiday, party, eco), quick room mode,
   electric heater mode.
+- Calendars (experimental): one per weekly timer programme, see
+  [Timer programmes](#timer-programmes-experimental).
 - Hidden: the system on/off switch (enabled, "turn everything off" on an area or
   by voice would include it and stop heating and hot water), quiet operation, electric heater stage settings, additional heat
   source settings, PV function, screed drying, anti-blocking programme, the
@@ -212,10 +214,43 @@ is the radiator circuit's mixing valve, with its opening next to it.
 The mode buttons on the circuits and on hot water act at once. Anything else opens
 its details when tapped, where you can change it.
 
+## Timer programmes (experimental)
+
+The pump has five weekly timer programmes, shared by everything that uses a timer:
+the heating circuits, hot water, the buffer tank and quiet operation each select one
+of them, or "all day". Each programme has three ranges: a start, an end and the days
+it runs on. Inside a range the higher setpoints apply, outside it the lower ones.
+
+- **See them:** each programme is a calendar on the Heat pump device, "Timer
+  programme 1" to "5". Every used range repeats weekly on its days; open the calendar
+  panel or add a calendar card. A calendar is on while one of its ranges runs. Its
+  `schedule` attribute lists the ranges with their numbers, and `used_by` names the
+  timer selects set to that programme.
+- **Change them:** the action **Orca Heat Pump: Set timer range**
+  (`orca_heatpump.set_timer_range`) targets a programme's calendar and changes one
+  range: `range` (1–3), and any of `start`, `end` and `days`. Leaving out `days`
+  keeps them; an empty list switches the range off. Every consumer of that programme
+  follows the change.
+
+```yaml
+action: orca_heatpump.set_timer_range
+target:
+  entity_id: calendar.heat_pump_timer_programme_2
+data:
+  range: 1
+  start: "06:30"
+  end: "08:00"
+  days: [mon, tue, wed, thu, fri]
+```
+
+Not yet verified on a real pump: that a range written this way takes effect, and that
+a range ending before it starts (22:00–06:00) runs into the next day, as the calendar
+shows it. Editing events in the calendar itself is not supported.
+
 ## How data is updated
 
 The integration reads all values every 30 seconds in one login, and the
-weekly timer programmes once an hour (they rarely change). A change you make
+weekly timer programmes every 10 minutes (they rarely change). A change you make
 is written, read back to confirm it, and the values are read again right away.
 If the display doesn't answer, the entities become unavailable and come back
 with the next good read. A sensor that isn't connected is unavailable; a value
@@ -329,10 +364,11 @@ programmes for daily schedules.
 ## Known limitations
 
 - No discovery: enter the display's address and keep it fixed.
-- The weekly timer programmes are shown, not edited.
+- The weekly timer programmes are changed with an action, not in the calendar,
+  and that is experimental (see [Timer programmes](#timer-programmes-experimental)).
 - The display's own clock, passwords and installer settings are never
   changed; installer settings are shown read-only (hidden).
-- Values refresh every 30 seconds, timer programmes every hour.
+- Values refresh every 30 seconds, timer programmes every 10 minutes.
 - The room setpoint range (10–35 °C) comes from the older integration, not the
   manufacturer's data, and no pump with a room sensor has been tested live yet.
 - **Operating programme:** on the tested pump (firmware from 2016), Eco goes back to

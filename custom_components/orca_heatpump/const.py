@@ -8,8 +8,9 @@ DOMAIN: Final = "orca_heatpump"
 LOGGER = logging.getLogger(__package__)
 
 SCAN_INTERVAL: Final = timedelta(seconds=30)
-# Timer programmes only change on the display; 165 tags aren't worth 30 s.
-TIMER_SCAN_INTERVAL: Final = timedelta(hours=1)
+# Timer programmes change rarely; 165 tags aren't worth 30 s. An action
+# reads them again at once, so this only delays changes made on the display.
+TIMER_SCAN_INTERVAL: Final = timedelta(minutes=10)
 
 UNKNOWN_ALARM: Final = "unknown_code"
 DEFAULT_USERNAME: Final = "admin"

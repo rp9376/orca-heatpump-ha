@@ -244,6 +244,19 @@
         "name": "Controller error"
       }
     },
+    "calendar": {
+      "timer_programme": {
+        "name": "Timer programme {programme}",
+        "state_attributes": {
+          "schedule": {
+            "name": "Schedule"
+          },
+          "used_by": {
+            "name": "Used by"
+          }
+        }
+      }
+    },
     "event": {
       "alarm_event": {
         "name": "Alarm",
@@ -730,6 +743,43 @@
       },
       "legionella_enable": {
         "name": "Legionella protection"
+      }
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    }
+  },
+  "services": {
+    "set_timer_range": {
+      "name": "Set timer range",
+      "description": "Changes one of the three ranges of a weekly timer programme. Every consumer that uses the programme follows the change.",
+      "fields": {
+        "range": {
+          "name": "Range",
+          "description": "Which of the programme's three ranges to change."
+        },
+        "start": {
+          "name": "Start",
+          "description": "When the range starts. Leave out to keep it."
+        },
+        "end": {
+          "name": "End",
+          "description": "When the range ends; an end before the start runs into the next day. Leave out to keep it."
+        },
+        "days": {
+          "name": "Days",
+          "description": "The days the range runs on; none switches the range off. Leave out to keep them."
+        }
       }
     }
   }

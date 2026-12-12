@@ -8,6 +8,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 15,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 31,
@@ -25,6 +26,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 13,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 21,
@@ -42,6 +44,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 13,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 20,
@@ -59,6 +62,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 13,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 20,
@@ -76,6 +80,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 11,
+      'calendar': 5,
       'event': 1,
       'number': 12,
       'select': 8,
@@ -94,6 +99,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 12,
+      'calendar': 5,
       'event': 1,
       'number': 15,
       'select': 8,
@@ -112,6 +118,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 13,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 25,
@@ -132,6 +139,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 28,
@@ -150,6 +158,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 13,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 21,
@@ -168,6 +177,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 13,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 26,
@@ -187,6 +197,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 13,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 26,
@@ -207,6 +218,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 29,
@@ -226,6 +238,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 15,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 32,
@@ -245,6 +258,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 15,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 37,
@@ -266,6 +280,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 40,
@@ -285,6 +300,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 15,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 33,
@@ -304,6 +320,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 15,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 38,
@@ -325,6 +342,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 41,
@@ -343,6 +361,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 12,
+      'calendar': 5,
       'event': 1,
       'number': 10,
       'select': 5,
@@ -359,6 +378,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 12,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 20,
@@ -377,6 +397,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 12,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 25,
@@ -397,6 +418,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 29,
@@ -416,6 +438,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 31,
@@ -435,6 +458,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 36,
@@ -454,6 +478,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 32,
@@ -473,6 +498,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 37,
@@ -492,6 +518,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 31,
@@ -511,6 +538,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 36,
@@ -530,6 +558,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 32,
@@ -549,6 +578,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 37,
@@ -569,6 +599,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 3,
       'event': 1,
       'number': 42,
@@ -589,6 +620,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 3,
       'event': 1,
       'number': 47,
@@ -608,6 +640,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 13,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 25,
@@ -628,6 +661,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 3,
       'event': 1,
       'number': 43,
@@ -648,6 +682,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 3,
       'event': 1,
       'number': 48,
@@ -668,6 +703,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 3,
       'event': 1,
       'number': 44,
@@ -688,6 +724,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 3,
       'event': 1,
       'number': 49,
@@ -708,6 +745,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 3,
       'event': 1,
       'number': 43,
@@ -728,6 +766,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 3,
       'event': 1,
       'number': 48,
@@ -748,6 +787,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 14,
+      'calendar': 5,
       'climate': 1,
       'event': 1,
       'number': 28,
@@ -768,6 +808,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 15,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 37,
@@ -789,6 +830,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 40,
@@ -809,6 +851,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 15,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 36,
@@ -830,6 +873,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 16,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 39,
@@ -849,6 +893,7 @@
     ]),
     'entities': dict({
       'binary_sensor': 15,
+      'calendar': 5,
       'climate': 2,
       'event': 1,
       'number': 32,

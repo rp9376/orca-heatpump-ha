@@ -1,8 +1,6 @@
 rules:
   # Bronze
-  action-setup:
-    status: exempt
-    comment: The integration registers no actions of its own.
+  action-setup: done
   appropriate-polling: done
   brands: done
   common-modules: done
@@ -14,9 +12,7 @@ rules:
       No requirements (ADR 0005). The display's protocol client is part of
       the integration (client/), imports nothing from Home Assistant and has
       its own tests.
-  docs-actions:
-    status: exempt
-    comment: The integration registers no actions of its own.
+  docs-actions: done
   docs-conditions:
     status: exempt
     comment: The integration provides no conditions.

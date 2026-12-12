@@ -1,10 +1,10 @@
 """Async client for the Orca display."""
 
 import asyncio
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Collection, Iterable, Sequence
 import contextlib
 from dataclasses import replace
-from datetime import date
+from datetime import date, time
 import logging
 from typing import TYPE_CHECKING, Final
 
@@ -20,6 +20,7 @@ from .errors import (
     OrcaSessionExpiredError,
     OrcaTagError,
     OrcaTimeoutError,
+    OrcaValueError,
     OrcaWriteError,
 )
 from .models import (
@@ -216,6 +217,45 @@ class OrcaClient:
             records = await self._read_records(tags)
         return decode_timers(records)
 
+    async def async_write_timer_range(
+        self,
+        programme: int,
+        time_range: int,
+        *,
+        start: time | None = None,
+        end: time | None = None,
+        days: Collection[str] | None = None,
+    ) -> None:
+        """Change the given parts of one timer range, tag by tag.
+
+        Times go before days, so a range that gets days runs with its new
+        times at once; a range that loses all its days loses them first.
+        Raises OrcaValueError before any request if anything is invalid.
+        """
+        tags = catalog.TIMER_RANGE_TAGS.get((programme, time_range))
+        if tags is None:
+            raise OrcaValueError(
+                f"there is no timer programme {programme}, range {time_range}"
+            )
+        times: list[tuple[TagDef, Value]] = []
+        if start is not None:
+            times += _time_writes(tags.start_hour, tags.start_minute, start)
+        if end is not None:
+            times += _time_writes(tags.end_hour, tags.end_minute, end)
+        flags: list[tuple[TagDef, Value]] = []
+        if days is not None:
+            if unknown := set(days) - set(catalog.DAYS):
+                raise OrcaValueError(f"unknown days: {', '.join(sorted(unknown))}")
+            flags = [
+                (definition, day in days)
+                for day, definition in zip(catalog.DAYS, tags.days, strict=True)
+            ]
+        writes = flags + times if days is not None and not days else times + flags
+        for definition, value in writes:
+            encode(definition, None, value)
+        for definition, value in writes:
+            await self.async_write(definition, None, value)
+
     async def async_detect_topology(self) -> PumpTopology:
         """Return the pump's topology (raises if a signal is not received)."""
         return detect_topology(await self.async_read_definitions(TOPOLOGY))
@@ -297,6 +337,14 @@ class OrcaClient:
         if status not in (200, 500):
             raise OrcaProtocolError(f"unexpected HTTP status {status}")
         return body.decode("utf-8", "replace")
+
+
+def _time_writes(
+    hour: TagDef, minute: TagDef, value: time
+) -> list[tuple[TagDef, Value]]:
+    if value.second or value.microsecond:
+        raise OrcaValueError(f"timer times are whole minutes, got {value.isoformat()}")
+    return [(hour, value.hour), (minute, value.minute)]
 
 
 def _describe(err: aiohttp.ClientError) -> str:

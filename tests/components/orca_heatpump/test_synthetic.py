@@ -10,6 +10,8 @@ from homeassistant.helpers import entity_registry as er, issue_registry as ir
 from .conftest import PUMPS
 
 
+# The timer calendars' states depend on the time: Monday 09:00 in US/Pacific.
+@pytest.mark.freeze_time("2026-12-14 17:00:00+00:00")
 @pytest.mark.parametrize("pump", ["three_circuits", "heating_only"], indirect=True)
 async def test_entities(
     hass: HomeAssistant,

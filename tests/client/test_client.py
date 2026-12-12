@@ -2,8 +2,10 @@
 
 import asyncio
 from collections.abc import AsyncIterator
+from datetime import time
 import logging
 import socket
+from typing import Any
 
 import aiohttp
 from aiohttp import web
@@ -28,6 +30,7 @@ from custom_components.orca_heatpump.client.models import (
     Kind,
     Reason,
     TagDef,
+    TimerRange,
 )
 from tools.emulator import Emulator, Faults
 
@@ -90,6 +93,88 @@ async def test_read_timers(client: OrcaClient, emulator: Emulator) -> None:
 
     assert set(programmes) == {1, 2, 3, 4, 5}
     assert [r for r in emulator.requests[before:] if "readTags" in r][2:] == []
+
+
+async def test_write_timer_range(client: OrcaClient, emulator: Emulator) -> None:
+    """A range is written tag by tag, times before days; unchanged tags are skipped.
+
+    On our pump programme 1, range 3 runs 07:00-23:00 on Saturday and Sunday.
+    """
+    emulator.writable.update(catalog.timer_tags(1, 3))
+
+    await client.async_write_timer_range(
+        1, 3, start=time(6, 30), end=time(22), days=("monday", "friday")
+    )
+
+    assert emulator.writes == [
+        ("2_TIMER_1_Ura_ON_3", 6),
+        ("2_TIMER_1_Minute_ON_3", 30),
+        ("2_TIMER_1_Ura_OFF_3", 22),
+        ("2_TIMER_1_Ponedeljek_3", 1),
+        ("2_TIMER_1_Petek_3", 1),
+        ("2_TIMER_1_Sobota_3", 0),
+        ("2_TIMER_1_Nedelja_3", 0),
+    ]
+    programme = (await client.async_read_timers())[1]
+    assert programme[2] == TimerRange(3, "06:30", "22:00", ("monday", "friday"))
+
+
+async def test_switch_timer_range_off(client: OrcaClient, emulator: Emulator) -> None:
+    """A range switched off loses its days before its times change."""
+    emulator.writable.update(catalog.timer_tags(1, 1))
+
+    await client.async_write_timer_range(1, 1, end=time(5), days=())
+
+    assert emulator.writes == [
+        *((f"2_TIMER_1_{day}_1", 0) for day in catalog.WEEKDAYS[:5]),
+        ("2_TIMER_1_Ura_OFF_1", 5),
+    ]
+    assert [r.number for r in (await client.async_read_timers())[1]] == [2, 3]
+
+
+async def test_write_only_given_parts(client: OrcaClient, emulator: Emulator) -> None:
+    """Only the given parts of a range are written."""
+    emulator.writable.update(catalog.timer_tags(1, 3))
+
+    await client.async_write_timer_range(1, 3, start=time(7, 15))
+
+    assert emulator.writes == [("2_TIMER_1_Minute_ON_3", 15)]
+
+
+@pytest.mark.parametrize(
+    ("programme", "time_range", "kwargs"),
+    [
+        pytest.param(6, 1, {"days": ()}, id="no_programme_6"),
+        pytest.param(1, 0, {"days": ()}, id="no_range_0"),
+        pytest.param(1, 3, {"days": ("monday", "funday")}, id="unknown_day"),
+        pytest.param(1, 3, {"start": time(6, 30, 15)}, id="seconds"),
+        pytest.param(
+            1, 3, {"start": time(6), "end": time(7, 0, 0, 1)}, id="microseconds"
+        ),
+    ],
+)
+async def test_invalid_timer_range_sends_nothing(
+    client: OrcaClient,
+    emulator: Emulator,
+    programme: int,
+    time_range: int,
+    kwargs: dict[str, Any],
+) -> None:
+    """An invalid range or value is refused before any request."""
+    emulator.writable.update(catalog.timer_tags(1, 3))
+
+    with pytest.raises(OrcaValueError):
+        await client.async_write_timer_range(programme, time_range, **kwargs)
+
+    assert emulator.requests == []
+
+
+async def test_timer_range_not_writable(client: OrcaClient, emulator: Emulator) -> None:
+    """A display that refuses a timer tag stops the write at that tag."""
+    with pytest.raises(OrcaWriteError):
+        await client.async_write_timer_range(1, 3, start=time(6), days=())
+
+    assert emulator.writes == []
 
 
 async def test_identity_and_topology(client: OrcaClient) -> None:

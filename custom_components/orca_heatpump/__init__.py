@@ -21,11 +21,13 @@ from homeassistant.exceptions import (
     IntegrationError,
 )
 from homeassistant.helpers import (
+    config_validation as cv,
     device_registry as dr,
     entity_registry as er,
     issue_registry as ir,
 )
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.typing import ConfigType
 
 from .client import catalog
 from .client.client import OrcaClient
@@ -46,9 +48,12 @@ from .helpers import (
     topology_label,
     topology_to_data,
 )
+from .services import async_setup_services
 
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
+    Platform.CALENDAR,
     Platform.CLIMATE,
     Platform.EVENT,
     Platform.NUMBER,
@@ -63,6 +68,12 @@ POWER_LIMITS = (
     catalog.HP_POWER_LIMIT_COOLING,
     catalog.QUIET_POWER_LIMIT,
 )
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the actions, which exist without a loaded entry too."""
+    async_setup_services(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: OrcaConfigEntry) -> None:
@@ -110,7 +121,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: OrcaConfigEntry) -> None
     entry.async_on_unload(
         async_dispatcher_connect(hass, SIGNAL_CONFIG_ENTRY_CHANGED, _entry_changed)
     )
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    # The calendars name the timer selects, so those must be registered first.
+    for later in (False, True):
+        await hass.config_entries.async_forward_entry_setups(
+            entry, [p for p in PLATFORMS if (p is Platform.CALENDAR) is later]
+        )
     _remove_orphaned_entities(hass, entry)
 
 

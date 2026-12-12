@@ -244,6 +244,19 @@
         "name": "Napaka regulatorja"
       }
     },
+    "calendar": {
+      "timer_programme": {
+        "name": "Časovni program {programme}",
+        "state_attributes": {
+          "schedule": {
+            "name": "Urnik"
+          },
+          "used_by": {
+            "name": "Uporablja"
+          }
+        }
+      }
+    },
     "event": {
       "alarm_event": {
         "name": "Alarm",
@@ -730,6 +743,43 @@
       },
       "legionella_enable": {
         "name": "Zaščita pred legionelo"
+      }
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "mon": "Ponedeljek",
+        "tue": "Torek",
+        "wed": "Sreda",
+        "thu": "Četrtek",
+        "fri": "Petek",
+        "sat": "Sobota",
+        "sun": "Nedelja"
+      }
+    }
+  },
+  "services": {
+    "set_timer_range": {
+      "name": "Nastavi interval časovnega programa",
+      "description": "Spremeni enega od treh intervalov tedenskega časovnega programa. Sprememba velja za vse, ki uporabljajo ta program.",
+      "fields": {
+        "range": {
+          "name": "Interval",
+          "description": "Kateri od treh intervalov programa naj se spremeni."
+        },
+        "start": {
+          "name": "Vklop",
+          "description": "Kdaj se interval začne. Izpustite, da ostane kot je."
+        },
+        "end": {
+          "name": "Izklop",
+          "description": "Kdaj se interval konča; izklop pred vklopom teče v naslednji dan. Izpustite, da ostane kot je."
+        },
+        "days": {
+          "name": "Dnevi",
+          "description": "Dnevi, ko interval velja; brez dni je interval izklopljen. Izpustite, da ostanejo kot so."
+        }
       }
     }
   }

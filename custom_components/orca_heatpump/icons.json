@@ -1,5 +1,10 @@
 {
   "entity": {
+    "calendar": {
+      "timer_programme": {
+        "default": "mdi:calendar-clock"
+      }
+    },
     "binary_sensor": {
       "flow_switch": {
         "default": "mdi:water-off",
@@ -191,6 +196,11 @@
       "legionella_enable": {
         "default": "mdi:bacteria-outline"
       }
+    }
+  },
+  "services": {
+    "set_timer_range": {
+      "service": "mdi:calendar-edit"
     }
   }
 }

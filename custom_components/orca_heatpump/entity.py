@@ -151,6 +151,13 @@ def entity_targets[D: OrcaEntityDescription](
                 yield description, slot
 
 
+def entity_unique_id(entry_id: str, key: str, slot: int | None) -> str:
+    """Return the unique ID of the entity of a catalog key (in a slot)."""
+    return (
+        f"{entry_id}_circuit{slot}_{key}" if slot is not None else f"{entry_id}_{key}"
+    )
+
+
 def device_identifier(entry_id: str, element: Element, slot: int | None) -> str:
     """Return the identifier of the device an element's entities belong to."""
     if element is Element.CIRCUIT:
@@ -233,12 +240,7 @@ class OrcaEntity(CoordinatorEntity[OrcaCoordinator]):
         self.entity_description = description
         self.slot = slot
         entry_id = coordinator.config_entry.entry_id
-        key = description.key
-        unique_id = (
-            f"{entry_id}_circuit{slot}_{key}"
-            if slot is not None
-            else f"{entry_id}_{key}"
-        )
+        unique_id = entity_unique_id(entry_id, description.key, slot)
         self._attr_unique_id = unique_id
         coordinator.config_entry.runtime_data.unique_ids.add(unique_id)
         self._attr_device_info = DeviceInfo(

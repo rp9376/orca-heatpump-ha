@@ -98,7 +98,8 @@ SYNTHETIC_VALUES = {
 
 async def serve(emulator: Emulator) -> tuple[web.AppRunner, str]:
     """Serve an emulator on a free local port; return the runner and host."""
-    runner = web.AppRunner(emulator.app)
+    # The access log can't time requests while a test freezes the clock.
+    runner = web.AppRunner(emulator.app, access_log=None)
     await runner.setup()
     await web.TCPSite(runner, "127.0.0.1", 0).start()
     return runner, f"127.0.0.1:{runner.addresses[0][1]}"

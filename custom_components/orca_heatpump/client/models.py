@@ -186,11 +186,23 @@ class DeviceIdentity:
 
 @dataclass(frozen=True, slots=True)
 class TimerRange:
-    """One range of a weekly timer programme; it may cross midnight."""
+    """One range (1-3) of a weekly timer programme; it may cross midnight."""
 
+    number: int
     start: str
     end: str
     days: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class TimerRangeTags:
+    """The catalog entries of one timer range; ``days`` runs Monday to Sunday."""
+
+    start_hour: TagDef
+    start_minute: TagDef
+    end_hour: TagDef
+    end_minute: TagDef
+    days: tuple[TagDef, ...]
 
 
 type TimerProgramme = tuple[TimerRange, ...]

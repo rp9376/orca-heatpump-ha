@@ -8,10 +8,11 @@ from custom_components.orca_heatpump.client import catalog
 from custom_components.orca_heatpump.client.catalog import (
     CATALOG,
     TIMER_PROGRAMMES,
+    TIMER_RANGE_TAGS,
     TIMER_RANGES,
     timer_tags,
 )
-from custom_components.orca_heatpump.client.models import SLOTS, Kind, TagDef
+from custom_components.orca_heatpump.client.models import SLOTS, Element, Kind, TagDef
 
 from .helpers import DUO, MONO, ROOT, load_dump, load_json
 
@@ -149,6 +150,30 @@ def test_timer_tags() -> None:
     assert len(tags) == len(set(tags)) == 165
     assert all(tag in REGISTERS for tag in tags)
     assert timer_tags(2, 2)[:2] == ("2_TIMER_2_Ura_ON_2", "2_TIMER_2_Minute_ON_2")
+
+
+def test_timer_range_tags() -> None:
+    """Every timer tag is writable within the display's own limits."""
+    for (programme, time_range), tags in TIMER_RANGE_TAGS.items():
+        definitions = (
+            tags.start_hour,
+            tags.start_minute,
+            tags.end_hour,
+            tags.end_minute,
+            *tags.days,
+        )
+        assert tuple(d.tag for d in definitions) == timer_tags(programme, time_range)
+        assert all(d.writable and d.element is Element.SYSTEM for d in definitions)
+        assert [(d.kind, d.minimum, d.maximum) for d in definitions[:4]] == [
+            (Kind.NUMBER, 0, 23),
+            (Kind.NUMBER, 0, 59),
+            (Kind.NUMBER, 0, 23),
+            (Kind.NUMBER, 0, 59),
+        ]
+        assert all(d.kind is Kind.BOOL for d in tags.days)
+    assert set(TIMER_RANGE_TAGS) == {
+        (p, r) for p in TIMER_PROGRAMMES for r in TIMER_RANGES
+    }
 
 
 NEVER_WRITABLE = re.compile(

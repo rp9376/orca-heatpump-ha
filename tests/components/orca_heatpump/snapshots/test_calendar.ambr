@@ -1,0 +1,405 @@
+# serializer version: 1
+# name: test_entities[platforms0][calendar.heat_pump_timer_programme_1-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('orca_heatpump', '01ORCAHEATPUMPTESTENTRY000')]>,
+    'disabled_by': None,
+    'domain': 'calendar',
+    'entity_category': None,
+    'entity_id': 'calendar.heat_pump_timer_programme_1',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Timer programme 1',
+    'options': dict({
+      'calendar': dict({
+        'color': '#2196f3',
+      }),
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Timer programme 1',
+    'platform': 'orca_heatpump',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'timer_programme',
+    'unique_id': '01ORCAHEATPUMPTESTENTRY000_timer_programme_1',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[platforms0][calendar.heat_pump_timer_programme_1-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <CalendarEntityStateAttribute.ALL_DAY: 'all_day'>: False,
+      <CalendarEntityStateAttribute.DESCRIPTION: 'description'>: '',
+      <CalendarEntityStateAttribute.END_TIME: 'end_time'>: '2026-12-14 23:00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump Timer programme 1',
+      <CalendarEntityStateAttribute.LOCATION: 'location'>: '',
+      <CalendarEntityStateAttribute.MESSAGE: 'message'>: 'Timer programme 1',
+      'schedule': list([
+        dict({
+          'days': tuple(
+            'monday',
+            'tuesday',
+            'wednesday',
+            'thursday',
+            'friday',
+          ),
+          'end': '06:00',
+          'number': 1,
+          'start': '00:00',
+        }),
+        dict({
+          'days': tuple(
+            'monday',
+            'tuesday',
+            'wednesday',
+            'thursday',
+            'friday',
+          ),
+          'end': '23:00',
+          'number': 2,
+          'start': '20:02',
+        }),
+        dict({
+          'days': tuple(
+            'saturday',
+            'sunday',
+          ),
+          'end': '23:00',
+          'number': 3,
+          'start': '07:00',
+        }),
+      ]),
+      <CalendarEntityStateAttribute.START_TIME: 'start_time'>: '2026-12-14 20:02:00',
+      'used_by': list([
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'calendar.heat_pump_timer_programme_1',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
+# name: test_entities[platforms0][calendar.heat_pump_timer_programme_2-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('orca_heatpump', '01ORCAHEATPUMPTESTENTRY000')]>,
+    'disabled_by': None,
+    'domain': 'calendar',
+    'entity_category': None,
+    'entity_id': 'calendar.heat_pump_timer_programme_2',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Timer programme 2',
+    'options': dict({
+      'calendar': dict({
+        'color': '#ff9800',
+      }),
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Timer programme 2',
+    'platform': 'orca_heatpump',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'timer_programme',
+    'unique_id': '01ORCAHEATPUMPTESTENTRY000_timer_programme_2',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[platforms0][calendar.heat_pump_timer_programme_2-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <CalendarEntityStateAttribute.ALL_DAY: 'all_day'>: False,
+      <CalendarEntityStateAttribute.DESCRIPTION: 'description'>: '',
+      <CalendarEntityStateAttribute.END_TIME: 'end_time'>: '2026-12-14 18:00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump Timer programme 2',
+      <CalendarEntityStateAttribute.LOCATION: 'location'>: '',
+      <CalendarEntityStateAttribute.MESSAGE: 'message'>: 'Timer programme 2',
+      'schedule': list([
+        dict({
+          'days': tuple(
+            'monday',
+            'tuesday',
+            'wednesday',
+            'thursday',
+            'friday',
+            'saturday',
+            'sunday',
+          ),
+          'end': '18:00',
+          'number': 2,
+          'start': '08:00',
+        }),
+      ]),
+      <CalendarEntityStateAttribute.START_TIME: 'start_time'>: '2026-12-14 08:00:00',
+      'used_by': list([
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'calendar.heat_pump_timer_programme_2',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'on',
+  })
+# ---
+# name: test_entities[platforms0][calendar.heat_pump_timer_programme_3-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('orca_heatpump', '01ORCAHEATPUMPTESTENTRY000')]>,
+    'disabled_by': None,
+    'domain': 'calendar',
+    'entity_category': None,
+    'entity_id': 'calendar.heat_pump_timer_programme_3',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Timer programme 3',
+    'options': dict({
+      'calendar': dict({
+        'color': '#4caf50',
+      }),
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Timer programme 3',
+    'platform': 'orca_heatpump',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'timer_programme',
+    'unique_id': '01ORCAHEATPUMPTESTENTRY000_timer_programme_3',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[platforms0][calendar.heat_pump_timer_programme_3-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <CalendarEntityStateAttribute.ALL_DAY: 'all_day'>: False,
+      <CalendarEntityStateAttribute.DESCRIPTION: 'description'>: '',
+      <CalendarEntityStateAttribute.END_TIME: 'end_time'>: '2026-12-14 23:00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump Timer programme 3',
+      <CalendarEntityStateAttribute.LOCATION: 'location'>: '',
+      <CalendarEntityStateAttribute.MESSAGE: 'message'>: 'Timer programme 3',
+      'schedule': list([
+        dict({
+          'days': tuple(
+            'monday',
+            'tuesday',
+            'wednesday',
+            'thursday',
+            'friday',
+            'saturday',
+            'sunday',
+          ),
+          'end': '23:00',
+          'number': 2,
+          'start': '20:00',
+        }),
+      ]),
+      <CalendarEntityStateAttribute.START_TIME: 'start_time'>: '2026-12-14 20:00:00',
+      'used_by': list([
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'calendar.heat_pump_timer_programme_3',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
+# name: test_entities[platforms0][calendar.heat_pump_timer_programme_4-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('orca_heatpump', '01ORCAHEATPUMPTESTENTRY000')]>,
+    'disabled_by': None,
+    'domain': 'calendar',
+    'entity_category': None,
+    'entity_id': 'calendar.heat_pump_timer_programme_4',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Timer programme 4',
+    'options': dict({
+      'calendar': dict({
+        'color': '#9c27b0',
+      }),
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Timer programme 4',
+    'platform': 'orca_heatpump',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'timer_programme',
+    'unique_id': '01ORCAHEATPUMPTESTENTRY000_timer_programme_4',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[platforms0][calendar.heat_pump_timer_programme_4-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <CalendarEntityStateAttribute.ALL_DAY: 'all_day'>: False,
+      <CalendarEntityStateAttribute.DESCRIPTION: 'description'>: '',
+      <CalendarEntityStateAttribute.END_TIME: 'end_time'>: '2026-12-14 23:00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump Timer programme 4',
+      <CalendarEntityStateAttribute.LOCATION: 'location'>: '',
+      <CalendarEntityStateAttribute.MESSAGE: 'message'>: 'Timer programme 4',
+      'schedule': list([
+        dict({
+          'days': tuple(
+            'monday',
+            'tuesday',
+            'wednesday',
+            'thursday',
+            'friday',
+            'saturday',
+            'sunday',
+          ),
+          'end': '23:00',
+          'number': 1,
+          'start': '11:00',
+        }),
+      ]),
+      <CalendarEntityStateAttribute.START_TIME: 'start_time'>: '2026-12-14 11:00:00',
+      'used_by': list([
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'calendar.heat_pump_timer_programme_4',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---
+# name: test_entities[platforms0][calendar.heat_pump_timer_programme_5-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('orca_heatpump', '01ORCAHEATPUMPTESTENTRY000')]>,
+    'disabled_by': None,
+    'domain': 'calendar',
+    'entity_category': None,
+    'entity_id': 'calendar.heat_pump_timer_programme_5',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Timer programme 5',
+    'options': dict({
+      'calendar': dict({
+        'color': '#e91e63',
+      }),
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Timer programme 5',
+    'platform': 'orca_heatpump',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'timer_programme',
+    'unique_id': '01ORCAHEATPUMPTESTENTRY000_timer_programme_5',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_entities[platforms0][calendar.heat_pump_timer_programme_5-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <CalendarEntityStateAttribute.ALL_DAY: 'all_day'>: False,
+      <CalendarEntityStateAttribute.DESCRIPTION: 'description'>: '',
+      <CalendarEntityStateAttribute.END_TIME: 'end_time'>: '2026-12-14 18:00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Heat pump Timer programme 5',
+      <CalendarEntityStateAttribute.LOCATION: 'location'>: '',
+      <CalendarEntityStateAttribute.MESSAGE: 'message'>: 'Timer programme 5',
+      'schedule': list([
+        dict({
+          'days': tuple(
+            'monday',
+            'tuesday',
+            'wednesday',
+            'thursday',
+            'friday',
+            'saturday',
+            'sunday',
+          ),
+          'end': '18:00',
+          'number': 2,
+          'start': '16:00',
+        }),
+      ]),
+      <CalendarEntityStateAttribute.START_TIME: 'start_time'>: '2026-12-14 16:00:00',
+      'used_by': list([
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'calendar.heat_pump_timer_programme_5',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'off',
+  })
+# ---

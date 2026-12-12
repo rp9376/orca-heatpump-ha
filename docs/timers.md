@@ -1,4 +1,4 @@
-# Weekly timers: what the pump has, and a proposal (branch `timers`, experimental)
+# Weekly timers: what the pump has, and what the branch does (branch `timers`, experimental)
 
 ## What the pump stores
 
@@ -31,44 +31,49 @@ programme 2 (08:00–18:00 every day), circuit 2 programme 5 (16:00–18:00 ever
 water programme 4 (11:00–23:00 every day); programmes 1 and 3 have ranges but nobody
 uses them.
 
-## What the integration does today
-
-A second coordinator reads the 165 tags once an hour. Each timer-programme select shows
-the selected programme's ranges in a `schedule` attribute; diagnostics hold all five.
-Nothing is editable.
-
-## Proposal
+## What the branch does
 
 ### Show: one calendar per programme
 
-Five calendar entities on the Heat pump device, "Timer programme 1" … "5":
+Five calendar entities on the Heat pump device, "Timer programme 1" … "5"
+(`calendar.py`):
 
-- Each used range is a weekly repeating event, such as "08:00–18:00" on Mon–Fri.
-- The calendar is on while one of its ranges is running, so automations can follow it.
-- An attribute lists who uses it: "Underfloor heating, Hot water".
-- Home Assistant's calendar panel and the built-in calendar card show the week at a
-  glance, with no custom card.
+- Each used range is a weekly repeating event (with an `rrule`, so the calendar panel
+  says "repeats weekly on …"). Event summary: the calendar's name.
+- A range whose end is not after its start runs into the next day: 22:00–06:00 on
+  Monday is Monday 22:00 to Tuesday 06:00, and start = end is a whole day. That is the
+  usual controller logic but not verified (question 2).
+- The calendar is on while one of its ranges runs, so automations can follow it.
+- Attributes: `schedule` (the used ranges, each with its number 1–3) and `used_by`
+  (entity IDs of the timer selects set to this programme). The calendars are set up
+  after the other platforms, so the selects are registered when `used_by` is built.
+- Unavailable when the programme didn't decode or the last poll failed.
+- The pump's clock is taken to be in Home Assistant's time zone.
+
+The timer coordinator now reads every 10 minutes instead of every hour, so changes
+made on the display show sooner; it is still two requests.
 
 ### Edit: one action
 
-`orca_heatpump.set_timer_range`, with:
+`orca_heatpump.set_timer_range` (`services.py`), an entity action on these calendars:
 
-- programme (1–5)
-- range (1–3)
-- start and end (times)
-- days (Monday … Sunday; none makes the range unused)
+- `range` (1–3, required)
+- `start`, `end` (times, whole minutes), `days` (`mon` … `sun`, as in Home
+  Assistant's time condition); at least one of them. Left out = unchanged; `days: []`
+  switches the range off.
 
-It maps one to one onto what the pump stores, so there is nothing to translate and
-little to get wrong. It works from the action editor, scripts, automations and a
-dashboard button. It writes the range's 11 tags in one request through
-`OrcaClient.async_write` (catalog-declared, range-checked, read back), then refreshes
-the timers.
+`OrcaClient.async_write_timer_range` checks every value first (hours 0–23, minutes
+0–59, days on/off: catalog entries in `TIMER_RANGE_TAGS`), then writes tag by tag
+through `async_write`: unchanged tags are skipped, each write is read back. Times go
+before days, so a range that gets days runs with its new times at once; a range that
+loses all its days loses them first. A refused write stops at that tag and the
+programmes are read again either way.
 
-Editing in the calendar itself (drag an event, the event dialog) is possible later. It
-is left out at first: the dialog offers dates, end dates, monthly and yearly repeats and
-"this event only", which the pump can't store and would each need refusing.
+Editing in the calendar itself (drag an event, the event dialog) is left out: the
+dialog offers dates, end dates, monthly and yearly repeats and "this event only",
+which the pump can't store and would each need refusing.
 
-### Not proposed
+### Not done
 
 One entity per range field: 15 ranges × (2 times + 7 days) = 135 entities. Too many to
 be usable.

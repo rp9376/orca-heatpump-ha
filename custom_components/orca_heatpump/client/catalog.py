@@ -10,7 +10,7 @@ tags are deliberately absent. tests/client/test_catalog.py checks all of this.
 from types import MappingProxyType
 from typing import Final
 
-from .models import Element, Kind, TagDef
+from .models import Element, Kind, TagDef, TimerRangeTags
 
 _TIMER_OPTIONS = MappingProxyType(
     {
@@ -1531,6 +1531,16 @@ CATALOG: Final[tuple[TagDef, ...]] = (
 )
 
 
+DAYS: Final = (
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+)
+# The display's names of DAYS, in timer tags.
 WEEKDAYS: Final = (
     "Ponedeljek",
     "Torek",
@@ -1559,3 +1569,50 @@ def timer_tags(programme: int, time_range: int) -> tuple[str, ...]:
         f"2_TIMER_{p}_Minute_OFF_{r}",
         *(f"2_TIMER_{p}_{day}_{r}" for day in WEEKDAYS),
     )
+
+
+def _timer_range_tags(programme: int, time_range: int) -> TimerRangeTags:
+    # Limits as on the display's timer page; days are on/off.
+    start_hour, start_minute, end_hour, end_minute, *days = timer_tags(
+        programme, time_range
+    )
+    prefix = f"timer_{programme}_{time_range}"
+
+    def number(tag: str, key: str, maximum: int) -> TagDef:
+        return TagDef(
+            key=f"{prefix}_{key}",
+            element=Element.SYSTEM,
+            kind=Kind.NUMBER,
+            tag=tag,
+            writable=True,
+            minimum=0,
+            maximum=maximum,
+            step=1,
+        )
+
+    return TimerRangeTags(
+        number(start_hour, "start_hour", 23),
+        number(start_minute, "start_minute", 59),
+        number(end_hour, "end_hour", 23),
+        number(end_minute, "end_minute", 59),
+        tuple(
+            TagDef(
+                key=f"{prefix}_{day}",
+                element=Element.SYSTEM,
+                kind=Kind.BOOL,
+                tag=tag,
+                writable=True,
+            )
+            for day, tag in zip(DAYS, days, strict=True)
+        ),
+    )
+
+
+# Writable timer tags, by (programme, range).
+TIMER_RANGE_TAGS: Final = MappingProxyType(
+    {
+        (programme, time_range): _timer_range_tags(programme, time_range)
+        for programme in TIMER_PROGRAMMES
+        for time_range in TIMER_RANGES
+    }
+)

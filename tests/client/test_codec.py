@@ -4,12 +4,8 @@ from hypothesis import given, strategies as st
 import pytest
 
 from custom_components.orca_heatpump.client import catalog
-from custom_components.orca_heatpump.client.codec import (
-    DAYS,
-    decode,
-    decode_timers,
-    encode,
-)
+from custom_components.orca_heatpump.client.catalog import DAYS
+from custom_components.orca_heatpump.client.codec import decode, decode_timers, encode
 from custom_components.orca_heatpump.client.errors import OrcaValueError
 from custom_components.orca_heatpump.client.models import (
     Element,
@@ -228,7 +224,7 @@ def test_decode_timers() -> None:
     programmes = decode_timers(timer_records())
 
     assert set(programmes) == set(catalog.TIMER_PROGRAMMES)
-    assert programmes[2] == (TimerRange("08:00", "18:00", DAYS),)
+    assert programmes[2] == (TimerRange(2, "08:00", "18:00", DAYS),)
 
 
 @pytest.mark.parametrize(
@@ -236,14 +232,14 @@ def test_decode_timers() -> None:
     [
         pytest.param(
             {"2_TIMER_2_Ura_OFF_2": "24", "2_TIMER_2_Sobota_2": "0"},
-            (TimerRange("08:00", "24:00", DAYS[:5] + DAYS[6:]),),
+            (TimerRange(2, "08:00", "24:00", DAYS[:5] + DAYS[6:]),),
             id="ends_at_midnight",
         ),
         pytest.param(
             {"2_TIMER_2_Ponedeljek_1": "1"},
             (
-                TimerRange("23:00", "06:00", ("monday",)),
-                TimerRange("08:00", "18:00", DAYS),
+                TimerRange(1, "23:00", "06:00", ("monday",)),
+                TimerRange(2, "08:00", "18:00", DAYS),
             ),
             id="crosses_midnight",
         ),

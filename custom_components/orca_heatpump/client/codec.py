@@ -3,7 +3,7 @@
 from collections.abc import Mapping
 import math
 
-from .catalog import TIMER_PROGRAMMES, TIMER_RANGES, timer_tags
+from .catalog import DAYS, TIMER_PROGRAMMES, TIMER_RANGES, timer_tags
 from .errors import OrcaValueError
 from .models import (
     NO_RESPONSE,
@@ -26,7 +26,6 @@ _ABSENT_STATUSES = frozenset(
     }
 )
 _TEMPORARY_STATUSES = frozenset({"E_UNACTIVETAG", "E_INACTIVETAG", "E_FAIL"})
-DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
 
 def decode(definition: TagDef, slot: int | None, record: Record | None) -> Reading:
@@ -134,7 +133,10 @@ def decode_timers(records: Mapping[str, Record]) -> dict[int, TimerProgramme]:
             ):
                 ranges.append(
                     TimerRange(
-                        f"{start_h:02}:{start_m:02}", f"{end_h:02}:{end_m:02}", days
+                        time_range,
+                        f"{start_h:02}:{start_m:02}",
+                        f"{end_h:02}:{end_m:02}",
+                        days,
                     )
                 )
         else:
