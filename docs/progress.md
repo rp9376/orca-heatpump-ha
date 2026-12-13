@@ -3,13 +3,16 @@
 **Phase 7 done on 2026-11-07: stopped at CP3. Nothing is pushed or published.** The
 user decides the points below and publishes.
 
-## Branch `timers` (2026-12-12, experimental, not pushed)
+## Branch `timers` (2026-12-12, experimental, parked 2026-12-13, not pushed)
 
 Weekly timer programmes as five calendars plus the action `set_timer_range`; design and
 open questions in `docs/timers.md`. Checks: lint, ruff, mypy, hassfest pass; 1,162
 tests pass, coverage 100 %. **Not verified on the real pump:** whether written timer
 tags take effect, ranges across midnight, whether the display shows the change. Those
 need the user present.
+
+Parked on 2026-12-13: the user found editing through an action confusing; no timer was
+written to the real pump. Next steps in `docs/timers.md`.
 
 Dev HA: moved to 2026.12.2 (HAcore at the tag, same image), the Marketplace copy and
 its Orca entry removed, the repo mounted again.

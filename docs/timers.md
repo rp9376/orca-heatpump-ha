@@ -1,5 +1,11 @@
 # Weekly timers: what the pump has, and what the branch does (branch `timers`, experimental)
 
+**Status: parked (2026-12-13).** It works and is tested against the emulator, and
+reading works on the real pump. The user found editing confusing: the calendars only
+show the timers, and changing a range means a YAML action with programme and range
+numbers. No timer was ever written to the real pump. To pick it up again: see
+"Where to go next" at the end.
+
 ## What the pump stores
 
 Five timer programmes, shared by everything that uses a timer. Each has three ranges.
@@ -93,3 +99,11 @@ be usable.
    leaving the menu?
 4. **The pump's clock** is separate from Home Assistant's. The calendar assumes they
    agree; a drift shows as ranges starting early or late.
+
+## Where to go next
+
+- The reading side (calendars) is the easy part and could ship on its own.
+- Editing needs a UI people understand, not an action. Ideas: a dashboard card with a
+  time picker and day boxes per range, or entities only for the programmes in use.
+  Either way, test the first write on a programme nothing uses (questions 1 and 3)
+  with the user present.
