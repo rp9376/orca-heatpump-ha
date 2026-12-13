@@ -3,6 +3,12 @@
 **Phase 7 done on 2026-11-07: stopped at CP3. Nothing is pushed or published.** The
 user decides the points below and publishes.
 
+## Parked: branch `timers` (2026-12-13)
+
+Weekly timer programmes as calendars plus an editing action, on the local branch
+`timers` (not pushed). Parked because editing through an action was confusing; the
+branch's `docs/timers.md` has the findings, the open questions and next steps.
+
 ## CP3 report (2026-11-07)
 
 ### Where things stand
